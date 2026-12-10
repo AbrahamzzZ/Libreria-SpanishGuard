@@ -1,10 +1,10 @@
-# filtro-groseria
+# SpanishGuard
 
 Filtro de groserías pensado para el **español**. Detecta las formas con las que
 la gente intenta saltarse un filtro simple, sin censurar palabras normales.
 
 ```js
-import { clean } from 'filtro-groseria';
+import { clean } from 'spanishguard';
 
 clean('Eres un P3ND3J0S');       // 'Eres un ********'
 clean('p.u.t.a');                // '*.*.*.*'
@@ -13,18 +13,18 @@ clean('Mi computadora es nueva'); // 'Mi computadora es nueva'
 
 ## Qué detecta
 
-| Caso | Ejemplo | Detecta |
-|---|---|---|
-| Mayúsculas y tildes | `ESTÚPIDO`, `imbécil` 
-| Leetspeak | `p3nd3j0`, `put@`, `m1erd4` 
-| Letras repetidas | `puuuuta`, `mieeerda`
-| Plurales | `pendejos`, `cabrones`
-| Género | `pendeja`, `cabrona`
-| Diminutivos y aumentativos | `pendejito`, `putazo`
-| Palabras separadas | `p u t a`, `p.u.t.a`, `pu ta`
-| Caracteres invisibles | `pu\u200Bta` (espacio de ancho cero)
-| Letras de otros alfabetos | `рuta` (con «р» cirílica)
-| Frases | `concha de tu madre`
+| Caso | Ejemplo |
+|---|---|
+| Mayúsculas y tildes | `ESTÚPIDO`, `imbécil` |
+| Leetspeak | `p3nd3j0`, `put@`, `m1erd4` |
+| Letras repetidas | `puuuuta`, `mieeerda` |
+| Plurales | `pendejos`, `cabrones` |
+| Género | `pendeja`, `cabrona` |
+| Diminutivos y aumentativos | `pendejito`, `putazo` |
+| Palabras separadas | `p u t a`, `p.u.t.a`, `pu ta` |
+| Caracteres invisibles | `pu\u200Bta` (espacio de ancho cero) |
+| Letras de otros alfabetos | `рuta` (con «р» cirílica) |
+| Frases | `concha de tu madre` |
 
 Y **no** censura palabras que contienen o se parecen a una grosería:
 `computadora`, `disputa`, `Putumayo`, `pijama`, `cono` (≠ `coño`), `carajillo`,
@@ -33,13 +33,13 @@ Y **no** censura palabras que contienen o se parecen a una grosería:
 ## Instalación
 
 ```bash
-npm install filtro-groseria
+npm install spanishguard
 ```
 
 Mientras no esté publicada en npm, se puede instalar desde GitHub:
 
 ```bash
-npm install github:AbrahamzzZ/filtro-groseria
+npm install github:AbrahamzzZ/Libreria-SpanishGuard
 ```
 
 Requiere Node.js 18 o superior. No tiene dependencias y funciona con `import`
@@ -50,7 +50,7 @@ y con `require`.
 ### Funciones rápidas
 
 ```js
-import { clean, hasProfanity } from 'filtro-groseria';
+import { clean, hasProfanity } from 'spanishguard';
 
 clean('qué mierda');   // 'qué ******'
 hasProfanity('hola');  // false
@@ -59,7 +59,7 @@ hasProfanity('hola');  // false
 ### Filtro configurable
 
 ```js
-import { createFilter } from 'filtro-groseria';
+import { createFilter } from 'spanishguard';
 
 const filter = createFilter({
   words: ['perra'],       // añadir palabras o frases
